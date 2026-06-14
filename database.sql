@@ -1,0 +1,23 @@
+CREATE TABLE users(
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100),
+email VARCHAR(100),
+password VARCHAR(255),
+role VARCHAR(20) DEFAULT 'user'
+);
+
+CREATE TABLE books(
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(100),
+author VARCHAR(100),
+price DECIMAL(10,2)
+);
+
+CREATE TABLE orders(
+id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+book_id INT,
+quantity INT,
+FOREIGN KEY(user_id) REFERENCES users(id),
+FOREIGN KEY(book_id) REFERENCES books(id)
+);
